@@ -1,0 +1,46 @@
+# Multi-Model Research Pipeline — Example Config
+# Copy to config.yaml and customize. API keys go in .env file (not here).
+
+models:
+  anthropic:
+    enabled: true
+    model: "claude-sonnet-4-20250514"
+    api_key_env: "ANTHROPIC_API_KEY"
+    max_tokens: 16000
+
+  openai:
+    enabled: true
+    model: "gpt-4o"
+    api_key_env: "OPENAI_API_KEY"
+    max_tokens: 16000
+    web_search: true
+
+  gemini:
+    enabled: true
+    model: "gemini-2.5-pro"
+    api_key_env: "GOOGLE_API_KEY"
+    max_tokens: 16000
+    grounding: true
+
+  ollama:
+    enabled: false
+    model: "deepseek-r1:70b"
+    base_url: "http://localhost:11434"
+
+  ollama_cloud:
+    enabled: false
+    model: "gpt-oss:120b"
+    base_url: "https://ollama-cloud-endpoint"
+    api_key_env: "OLLAMA_CLOUD_API_KEY"
+
+# Pipeline settings
+pipeline:
+  parallel: true
+  timeout_seconds: 300
+  retry_on_failure: 1
+
+# Output settings
+output:
+  naming_convention: "{model}-{topic}-{date}.md"
+  include_metadata: true
+  synthesis_model: "claude-sonnet-4-20250514"
