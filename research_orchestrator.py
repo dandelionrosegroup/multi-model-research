@@ -117,7 +117,7 @@ async def call_openai(prompt: str, cfg: dict, api_key: str, timeout: int) -> dic
 
     body = {
         "model": model,
-        "max_completion_tokens": max_tokens,
+        "max_output_tokens": max_tokens,
         "input": prompt,
     }
 
