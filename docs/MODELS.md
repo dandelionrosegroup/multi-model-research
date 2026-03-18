@@ -20,7 +20,7 @@
 - **Default model:** `gemini-2.5-pro`
 - **API:** Generative Language API v1beta
 - **Web search:** Supported via Google Search grounding
-- **Setup:** Get API key from [aistudio.google.com](https://aistudio.google.com). Add to `.env` as `GOOGLE_API_KEY`.
+- **Setup:** Get API key from [aistudio.google.com](https://aistudio.google.com). Add to `.env` as `GEMINI_API_KEY`.
 
 ## Ollama (Local)
 

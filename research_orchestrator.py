@@ -169,11 +169,13 @@ async def call_gemini(prompt: str, cfg: dict, api_key: str, timeout: int) -> dic
 
     url = (
         f"https://generativelanguage.googleapis.com/v1beta/models/{model}"
-        f":generateContent?key={api_key}"
+        f":generateContent"
     )
 
     async with httpx.AsyncClient(timeout=timeout) as client:
-        resp = await client.post(url, headers=headers, json=body)
+        resp = await client.post(
+            url, headers=headers, json=body, params={"key": api_key}
+        )
         resp.raise_for_status()
         data = resp.json()
 
@@ -260,10 +262,15 @@ async def dispatch_to_model(
             }
         except httpx.HTTPStatusError as e:
             error_msg = f"HTTP {e.response.status_code}: {e.response.text[:200]}"
+            # Sanitize any leaked API keys from error messages
+            if api_key:
+                error_msg = error_msg.replace(api_key, "***")
         except httpx.TimeoutException:
             error_msg = f"Timeout after {timeout}s"
         except Exception as e:
             error_msg = str(e)
+            if api_key:
+                error_msg = error_msg.replace(api_key, "***")
 
         if attempt < retries:
             print(f"  [RETRY] {provider} attempt {attempt + 1} failed: {error_msg}")
